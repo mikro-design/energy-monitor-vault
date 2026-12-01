@@ -109,8 +109,8 @@
       "id": "onio/onio-zero",
       "name": "ONiO.zero · user-provided power states",
       "kind": "load",
-      "revision": "0.3.0",
-      "sha256": "b7a0d8fee92b53db6ed50557b3117a0566ca041f450b16f68152cb194c376ade",
+      "revision": "0.3.1",
+      "sha256": "6910f60c8c9137736f88326ac033b5432d5a8e4fd2a07e847709e18b00eb3d72",
       "path": "vendor/onio/onio-zero/part.json"
     },
     {

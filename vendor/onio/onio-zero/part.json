@@ -2,7 +2,7 @@
   "schema_version": "0.2",
   "id": "onio/onio-zero",
   "name": "ONiO.zero · user-provided power states",
-  "revision": "0.3.0",
+  "revision": "0.3.1",
   "license": "CC0-1.0",
   "ports": [
     {
@@ -51,7 +51,7 @@
       "max_storage_v": 3.3,
       "charge_stop_v": 2.7,
       "restart_v": 2.2,
-      "off_power_w": 0
+      "off_power_w": 0.000001
     }
   },
   "provenance": {
@@ -169,7 +169,7 @@
     },
     "harvester.off_power_w": {
       "class": "estimated",
-      "note": "Uncharacterized waiting consumption. Zero is an editable ideal estimate, not a measured ONiO value."
+      "note": "ONiO statement, 2026-12-01: the chip draws 1 µW whenever a battery or harvesting source supplies it, the same figure as RAM-retained sleep, so it also applies while the logic waits for the 2.2 V VMAIN start threshold. The draw is taken only as far as the source or the store supplies it. Not independently datasheet-verified."
     }
   }
 }

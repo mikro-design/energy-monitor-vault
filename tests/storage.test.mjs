@@ -16,7 +16,7 @@ test("VMAIN model and profile retain user thresholds and harvesting efficiency",
     max_storage_v: 3.3,
     charge_stop_v: 2.7,
     restart_v: 2.2,
-    off_power_w: 0,
+    off_power_w: 0.000001,
   });
   assert.equal(
     read("vendor/onio/onio-zero/characterization.json").vmain_storage
