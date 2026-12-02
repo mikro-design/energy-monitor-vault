@@ -178,6 +178,22 @@
               "type": "number",
               "format": "double"
             },
+            "self_discharge_per_year": {
+              "description": "Share of its rated charge the cell loses a year by itself (a lithium coin cell: about\n0.01). Counted in the ideal lifetime.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "shelf_life_years": {
+              "description": "The cell's own rated life; the ideal lifetime never exceeds it.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
             "voltage_v": {
               "type": "number",
               "format": "double"

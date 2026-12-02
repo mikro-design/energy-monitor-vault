@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "id": "befc",
+  "name": "BeFC",
+  "aliases": [
+    "Bioenzymatic Fuel Cells"
+  ],
+  "website": "https://www.befc.fr/",
+  "source_domains": [
+    "befc.fr"
+  ]
+}

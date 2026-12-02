@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "id": "befc/wearable-biofuel-cell",
+  "name": "BeFC Wearable biofuel cell",
+  "revision": "0.1.0",
+  "license": "CC0-1.0",
+  "ports": [
+    {
+      "id": "out",
+      "name": "Cell output (logical)",
+      "type": "power_out",
+      "package_pins": []
+    }
+  ],
+  "model": {
+    "kind": "battery",
+    "voltage_v": 0.53,
+    "capacity_ah": 0.005,
+    "initial_soc": 1,
+    "max_current_a": 0.0000236,
+    "shelf_life_years": 0.03833
+  },
+  "provenance": {
+    "voltage_v": {
+      "class": "estimated",
+      "note": "The wearable sheet has no discharge curve. 0.53 V is the mean of the label cell's typical 10 kΩ discharge curve from the same datasheet family (BeFC datasheet \"0.75V Cell (1S)\", revision 2026.07_v1), taken over because both sheets carry the same technology table and the load per active area is alike: about 6 µA/cm² for 5 mAh over 14 days here, about 5 µA/cm² in the label test. Nominal voltage is 0.75 V."
+    },
+    "capacity_ah": {
+      "class": "datasheet_typical",
+      "note": "BeFC datasheet \"0.75V Cell (1S)\", revision 2026.07_v1, p. 3: capacity at least 5 mAh. No capacity curve is given for this cell. Capacity at other loads and temperatures is not modeled; the sheet shows less at −15 °C to 5 °C."
+    },
+    "initial_soc": {
+      "class": "estimated",
+      "note": "A fresh cell, activated at the start of the run. The activation step and capacity lost in storage before use (typical < 10% after > 3 months at 20–25 °C) are not modeled."
+    },
+    "max_current_a": {
+      "class": "estimated",
+      "note": "BeFC datasheet \"0.75V Cell (1S)\", revision 2026.07_v1, p. 3: constant power density 5 µW/cm². On 2.5 cm² of active area that is 12.5 µW, which at the model voltage of 0.53 V is 23.6 µA. The wearable sheet does not state the active area. 2.5 cm² follows from its capacity: at least 5 mAh at 0.75 V against at least 1.5 mWh/cm², the same share as the label cell (20 mAh on 10 cm²). The stated peak of at least 5 mW at 1.5 mW/cm² would imply 3.3 cm²; the smaller figure is used. The 13 cm² in the table is the outline. A harvesting chip is offered no more than this continuous power; the short peaks the sheet allows (100 µW/cm² for 5 min, 1.5 mW/cm² for 5 s) are not modeled."
+    },
+    "shelf_life_years": {
+      "class": "estimated",
+      "note": "BeFC datasheet \"0.75V Cell (1S)\", revision 2026.07_v1, p. 3: operational lifespan at least 14 days (BLE wearable sending temperature every minute). How long a cell keeps working after activation at lighter loads is not stated, so the model claims no more than 14 days. Not a manufacturer rating of cell life."
+    }
+  }
+}

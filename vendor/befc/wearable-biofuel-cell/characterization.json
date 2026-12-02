@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1",
+  "part_id": "befc/wearable-biofuel-cell",
+  "status": "runnable_fixed_voltage_approximation",
+  "reviewed_on": "2026-12-02",
+  "source": {
+    "title": "Bioenzymatic Fuel Cell Technology, Datasheet 0.75V Cell (1S)",
+    "revision": "2026.07_v1",
+    "pages": [
+      3
+    ],
+    "sha256": "72adbfe63e83473ff5919b51ee09b51a6b1c39f37e89e068e93476c127dd8d63",
+    "publisher": "BeFC SAS",
+    "url": null,
+    "note": "One-page datasheet supplied by BeFC. The product page's specification download had no public link when reviewed, so the file is identified by revision and SHA-256 and is not redistributed."
+  },
+  "technology": {
+    "nominal_voltage_v": 0.75,
+    "energy_density_wh_cm2_min": 0.0015,
+    "peak_power_density_5s_w_cm2": 0.0015,
+    "peak_power_density_5min_w_cm2": 0.0001,
+    "constant_power_density_w_cm2": 0.000005,
+    "operating_temperature_c": [
+      -15,
+      50
+    ],
+    "optimal_temperature_c": [
+      0,
+      40
+    ],
+    "storage_temperature_c": [
+      20,
+      25
+    ],
+    "storage_loss": "typical < 10% loss (mAh) after > 3 months",
+    "thickness": "< 1 mm cell with gel electrolyte",
+    "chemistry": "Enzymatic glucose oxidation and enzymatic oxygen reduction; carbon blend ink anode and cathode"
+  },
+  "cell": {
+    "outline": "53.4 × 30 mm with rounded ends (the sheet's 13 cm² cell dimension)",
+    "capacity_ah_min": 0.005,
+    "peak_power_w_min": 0.005,
+    "operational_lifespan_days_min": 14,
+    "use_case": "BLE wearable sending temperature every minute",
+    "active_area_cm2": 2.5,
+    "active_area_basis": "The wearable sheet does not state the active area. 2.5 cm² follows from its capacity: at least 5 mAh at 0.75 V against at least 1.5 mWh/cm², the same share as the label cell (20 mAh on 10 cm²). The stated peak of at least 5 mW at 1.5 mW/cm² would imply 3.3 cm²; the smaller figure is used. The 13 cm² in the table is the outline."
+  },
+  "model": {
+    "voltage_v": 0.53,
+    "capacity_ah": 0.005,
+    "energy_wh": 0.00265,
+    "constant_power_w": 0.0000125,
+    "max_current_a": 0.0000236,
+    "life_cap_days": 14
+  },
+  "not_modeled": [
+    "Voltage against load and state of charge (0.75 V open, about 0.34 V at the end of the 10 kΩ discharge)",
+    "Internal resistance",
+    "Peak power: 100 µW/cm² for 5 min and 1.5 mW/cm² for 5 s",
+    "Temperature and humidity",
+    "Activation and the time it takes",
+    "Life after activation at loads lighter than the datasheet use case",
+    "Capacity lost in storage before use"
+  ],
+  "open_questions": [
+    "Active area of this cell",
+    "A discharge curve for this cell",
+    "Internal resistance, or voltage at several loads",
+    "Operating life after activation at light load"
+  ]
+}

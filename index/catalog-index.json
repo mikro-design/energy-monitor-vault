@@ -13,6 +13,14 @@
       "path": "vendor/analog-devices/vendor.json"
     },
     {
+      "id": "befc",
+      "name": "BeFC",
+      "aliases": [
+        "Bioenzymatic Fuel Cells"
+      ],
+      "path": "vendor/befc/vendor.json"
+    },
+    {
       "id": "example",
       "name": "Illustrative examples",
       "aliases": [
@@ -145,6 +153,50 @@
       "status": "catalog_only",
       "path": "vendor/analog-devices/ltc3331/catalog.json",
       "model": null
+    },
+    {
+      "id": "befc/label-biofuel-cell",
+      "vendor": "befc",
+      "name": "Label biofuel cell (0.75 V, 1S)",
+      "category": "biofuel_cell",
+      "aliases": [
+        "BeFC",
+        "biofuel cell",
+        "paper battery"
+      ],
+      "protocols": [],
+      "status": "runnable_approximation",
+      "path": "vendor/befc/label-biofuel-cell/catalog.json",
+      "model": {
+        "id": "befc/label-biofuel-cell",
+        "name": "BeFC Label biofuel cell",
+        "kind": "battery",
+        "revision": "0.1.0",
+        "sha256": "08a81e5cfcb90accb6d50d1fc92add973118964900c16e6b38da55ef271e30f5",
+        "path": "vendor/befc/label-biofuel-cell/part.json"
+      }
+    },
+    {
+      "id": "befc/wearable-biofuel-cell",
+      "vendor": "befc",
+      "name": "Wearable biofuel cell (0.75 V, 1S)",
+      "category": "biofuel_cell",
+      "aliases": [
+        "BeFC",
+        "biofuel cell",
+        "paper battery"
+      ],
+      "protocols": [],
+      "status": "runnable_approximation",
+      "path": "vendor/befc/wearable-biofuel-cell/catalog.json",
+      "model": {
+        "id": "befc/wearable-biofuel-cell",
+        "name": "BeFC Wearable biofuel cell",
+        "kind": "battery",
+        "revision": "0.1.0",
+        "sha256": "2804e14e16cb797628a547e917959d5abe5493b4fa26fb4ef8420774d82608fd",
+        "path": "vendor/befc/wearable-biofuel-cell/part.json"
+      }
     },
     {
       "id": "exeger/powerfoyle-hybrid",

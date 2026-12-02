@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.1",
+  "part_id": "befc/label-biofuel-cell",
+  "status": "runnable_fixed_voltage_approximation",
+  "reviewed_on": "2026-12-02",
+  "source": {
+    "title": "Bioenzymatic Fuel Cell Technology, Datasheet 0.75V Cell (1S)",
+    "revision": "2026.07_v1",
+    "pages": [
+      1
+    ],
+    "sha256": "36d98f015dc9a91cac422adb12028ede24ba95b4ce296271363cdb2927956595",
+    "publisher": "BeFC SAS",
+    "url": null,
+    "note": "One-page datasheet supplied by BeFC. The product page's specification download had no public link when reviewed, so the file is identified by revision and SHA-256 and is not redistributed."
+  },
+  "technology": {
+    "nominal_voltage_v": 0.75,
+    "energy_density_wh_cm2_min": 0.0015,
+    "peak_power_density_5s_w_cm2": 0.0015,
+    "peak_power_density_5min_w_cm2": 0.0001,
+    "constant_power_density_w_cm2": 0.000005,
+    "operating_temperature_c": [
+      -15,
+      50
+    ],
+    "optimal_temperature_c": [
+      0,
+      40
+    ],
+    "storage_temperature_c": [
+      20,
+      25
+    ],
+    "storage_loss": "typical < 10% loss (mAh) after > 3 months",
+    "thickness": "< 1 mm cell with gel electrolyte",
+    "chemistry": "Enzymatic glucose oxidation and enzymatic oxygen reduction; carbon blend ink anode and cathode"
+  },
+  "cell": {
+    "outline": "80 × 70 mm (the sheet's 56 cm² cell dimension)",
+    "capacity_ah_min": 0.02,
+    "peak_power_w_min": 0.015,
+    "operational_lifespan_days_min": 21,
+    "use_case": "BLE label sending temperature every 10 minutes",
+    "other_use_case": "Sigfox label sending temperature every 10 minutes: at least 10 days",
+    "active_area_cm2": 10,
+    "active_area_basis": "The sheet's refrigerated-performance chart states a 10 cm² active area. It agrees with the cell table: at least 15 mW peak at 1.5 mW/cm², and at least 20 mAh at 0.75 V against at least 1.5 mWh/cm². The 56 cm² in the table is the outline, 80 × 70 mm."
+  },
+  "discharge_10_kohm": {
+    "method": "10 kΩ constant-resistance discharge (IEC 60086), typical; values read from the graph, about ±0.01 V",
+    "samples": [
+      {
+        "time_h": 0,
+        "voltage_v": 0.69
+      },
+      {
+        "time_h": 50,
+        "voltage_v": 0.655
+      },
+      {
+        "time_h": 100,
+        "voltage_v": 0.61
+      },
+      {
+        "time_h": 150,
+        "voltage_v": 0.55
+      },
+      {
+        "time_h": 200,
+        "voltage_v": 0.48
+      },
+      {
+        "time_h": 250,
+        "voltage_v": 0.44
+      },
+      {
+        "time_h": 300,
+        "voltage_v": 0.4
+      },
+      {
+        "time_h": 350,
+        "voltage_v": 0.365
+      },
+      {
+        "time_h": 400,
+        "voltage_v": 0.335
+      }
+    ],
+    "integrated_charge_ah": 0.02006,
+    "integrated_energy_wh": 0.01058,
+    "mean_voltage_v": 0.53,
+    "capacity_curve_check": "The sheet's capacity curve reads 20 mAh at 400 h; the integral of the voltage curve gives the same."
+  },
+  "refrigerated_10_kohm_10_cm2": {
+    "note": "Typical capacity on 10 kΩ, 10 cm² active area, read from the graph",
+    "samples": [
+      {
+        "temperature_c": -15,
+        "time_h": 140,
+        "capacity_ah": 0.0044
+      },
+      {
+        "temperature_c": -5,
+        "time_h": 240,
+        "capacity_ah": 0.0078
+      },
+      {
+        "temperature_c": 5,
+        "time_h": 350,
+        "capacity_ah": 0.016
+      }
+    ]
+  },
+  "model": {
+    "voltage_v": 0.53,
+    "capacity_ah": 0.02,
+    "energy_wh": 0.0106,
+    "constant_power_w": 0.00005,
+    "max_current_a": 0.0000943,
+    "life_cap_days": 21
+  },
+  "not_modeled": [
+    "Voltage against load and state of charge (0.75 V open, about 0.34 V at the end of the 10 kΩ discharge)",
+    "Internal resistance",
+    "Peak power: 100 µW/cm² for 5 min and 1.5 mW/cm² for 5 s",
+    "Temperature and humidity",
+    "Activation and the time it takes",
+    "Life after activation at loads lighter than the datasheet use case",
+    "Capacity lost in storage before use"
+  ],
+  "open_questions": [
+    "Internal resistance, or voltage at several loads",
+    "Operating life after activation at light load"
+  ]
+}

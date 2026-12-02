@@ -43,6 +43,7 @@
         "charger",
         "harvester_pmic",
         "solar_cell",
+        "biofuel_cell",
         "pmic",
         "epaper_display"
       ]

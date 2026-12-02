@@ -10,6 +10,22 @@
       "path": "vendor/analog-devices/adp5300/part.json"
     },
     {
+      "id": "befc/label-biofuel-cell",
+      "name": "BeFC Label biofuel cell",
+      "kind": "battery",
+      "revision": "0.1.0",
+      "sha256": "08a81e5cfcb90accb6d50d1fc92add973118964900c16e6b38da55ef271e30f5",
+      "path": "vendor/befc/label-biofuel-cell/part.json"
+    },
+    {
+      "id": "befc/wearable-biofuel-cell",
+      "name": "BeFC Wearable biofuel cell",
+      "kind": "battery",
+      "revision": "0.1.0",
+      "sha256": "2804e14e16cb797628a547e917959d5abe5493b4fa26fb4ef8420774d82608fd",
+      "path": "vendor/befc/wearable-biofuel-cell/part.json"
+    },
+    {
       "id": "example/dual-output-pmic",
       "name": "Illustrative dual-output PMIC",
       "kind": "converter",

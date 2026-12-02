@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "id": "befc/label-biofuel-cell",
+  "vendor": "befc",
+  "name": "Label biofuel cell (0.75 V, 1S)",
+  "category": "biofuel_cell",
+  "aliases": [
+    "BeFC",
+    "biofuel cell",
+    "paper battery"
+  ],
+  "description": "Thin, flexible, metal-free enzymatic biofuel cell (glucose and oxygen), single use.",
+  "sources": [
+    {
+      "id": "product",
+      "url": "https://www.befc.fr/product/tag",
+      "title": "BeFC TAG product page",
+      "kind": "product_page",
+      "reviewed_on": "2026-12-02",
+      "access": "reviewed"
+    }
+  ],
+  "pins": {
+    "status": "not_characterized",
+    "package": null,
+    "entries": [],
+    "notes": "Two printed contacts (+ and −) on the cell face; there are no package pin numbers. The product page states no electrical figures; those come from the datasheet recorded in characterization.json."
+  },
+  "radio": null,
+  "simulation": {
+    "status": "runnable_approximation",
+    "model_file": "part.json",
+    "scope": "Single-use cell as a fixed-voltage source: 0.53 V (mean of the typical 10 kΩ discharge; nominal 0.75 V), at least 20 mAh, at most 50 µW continuous, and no lifetime claimed beyond 21 days. Voltage sag with load and state of charge, internal resistance, the short power peaks, temperature and humidity effects, activation and life after activation are not modeled.",
+    "blockers": []
+  }
+}

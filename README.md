@@ -6,12 +6,13 @@ The environmental-sensor and dual-output-sensor designs are illustrative. Every 
 
 ## Manufacturer starter set
 
-23 product records are organized under the singular `vendor/` directory:
+25 product records are organized under the singular `vendor/` directory:
 
 | Manufacturer                                        | Products                                       |
 | --------------------------------------------------- | ---------------------------------------------- |
 | [ONiO](vendor/onio)                                 | ONiO.zero                                      |
 | [Exeger](vendor/exeger)                             | Powerfoyle Indoor, Hybrid                      |
+| [BeFC](vendor/befc)                                 | Label and Wearable biofuel cells               |
 | [Nordic Semiconductor](vendor/nordic-semiconductor) | nRF52832, nRF52840, nRF54L15, nPM1300          |
 | [Texas Instruments](vendor/texas-instruments)       | TPS62740, TPS62840, TPS63900, BQ25570, CC2652R |
 | [Analog Devices](vendor/analog-devices)             | ADP5300, ADP5091, LTC3108, LTC3331             |
@@ -19,7 +20,7 @@ The environmental-sensor and dual-output-sensor designs are illustrative. Every 
 | [Good Display](vendor/good-display) | GDEY0213B74, GDEY0213F51 |
 | [Pervasive Displays](vendor/pervasive-displays) | E2213KS0E1 (configurable preset; idle power required) |
 
-**Nine runnable approximations:** ONiO.zero (user-provided power characterization), nRF52840, TPS62740, ADP5300, PIC16LF18313, GDEY0213B74, GDEY0213F51, Exeger Powerfoyle Indoor and Hybrid. The other 14 records are catalog-only, with missing characterization or engine capabilities stated explicitly. No product is presented as a complete manufacturer-validated simulation. See [catalog scope and evidence](docs/CATALOG.md).
+**Eleven runnable approximations:** ONiO.zero (user-provided power characterization), nRF52840, TPS62740, ADP5300, PIC16LF18313, GDEY0213B74, GDEY0213F51, Exeger Powerfoyle Indoor and Hybrid, BeFC Label and Wearable biofuel cells. The other 14 records are catalog-only, with missing characterization or engine capabilities stated explicitly. No product is presented as a complete manufacturer-validated simulation. See [catalog scope and evidence](docs/CATALOG.md).
 
 Open [the nRF52840 radio-state profile](profiles/nrf52840-radio-states.json) in the app to exercise explicit BLE/802.15.4 states. Packet timing is illustrative; [automatic radio traffic generation is a proposed extension](https://github.com/mikro-design/energy-monitor/blob/main/docs/RADIO.md).
 
@@ -30,6 +31,8 @@ The user-confirmed **VMAIN** storage connection for a capacitor, supercapacitor 
 Engine 0.2.5 supports a per-node `profile_period_s`: all activities on that component must fit within the period and carry the same `period_s`. This lets a daily lighting pattern and a CPU/radio activity pattern repeat independently. See [building profiles](https://github.com/mikro-design/energy-monitor/blob/main/docs/PROFILES.md).
 
 The [Exeger lighting profile](profiles/exeger-indoor-lighting.json) runs a 5 cm² Indoor cell through 200 lux, 500 lux and darkness with ONiO asleep. The current embedded ONiO model requires engine 0.3.0 (solar support began in 0.2.4). [Exeger source records](vendor/exeger/README.md) describe both MPP tables, reference conditions and separate boost data; this example has no storage and is not an overnight-autonomy claim.
+
+The [BeFC biofuel cells](vendor/befc/README.md) are single-use sources modeled at a fixed 0.53 V (the mean of the typical discharge; nominal 0.75 V) with the datasheet's constant power as their limit and no lifetime claimed beyond the datasheet use case. They use the optional `shelf_life_years` cell field, which needs engine 0.5.0 or later.
 
 ## Layout
 
